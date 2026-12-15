@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- iOS rounds the icon itself. Rendered by headless Chrome at 1024 by 1024 on a clear background, of this file, #dark
+       and #tinted, into ios/App/App/Assets.xcassets/AppIcon.appiconset. -->
+  <style>
+    svg:has(#dark:target, #tinted:target) .ink { display: none; }
+    svg:has(#tinted:target) .sun { fill: #FFFFFF; }
+  </style>
+  <g id="dark"/>
+  <g id="tinted"/>
+  <rect class="ink" width="1024" height="1024" fill="#1C1B18"/>
+  <g transform="translate(164 164) scale(24.85)" fill="#FFFEFA">
+    <rect x="1" y="1" width="11.5" height="15" rx="3"/>
+    <rect class="sun" x="15.5" y="1" width="11.5" height="9" rx="3" fill="#F2B300"/>
+    <rect x="1" y="19" width="11.5" height="8" rx="3"/>
+    <rect x="15.5" y="13" width="11.5" height="14" rx="3"/>
+  </g>
+</svg>

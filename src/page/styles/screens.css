@@ -1,0 +1,51 @@
+@media (max-width: 1100px) {
+  .yc-shell .big-sheet { top: max(24px, var(--tb-h)); bottom: 24px; left: 24px; right: 24px; }
+  .yc-shell .big-sheet .srail { width: 220px; min-width: 0; padding: 22px 10px 14px 12px; }
+  .yc-shell .big-sheet .srail :is(h1, h2) { font-size: 34px; }
+  .yc-shell .big-sheet .smain { padding: 24px 24px 32px; }
+  .yc-shell .big-sheet .sx { right: 16px; top: 16px; }
+  .yc-shell .ideas .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .yc-shell .ideas .one { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .yc-shell .ideas .stage { position: relative; }
+  .yc-shell .where { grid-template-columns: 340px minmax(0, 1fr); }
+}
+@media (max-height: 560px) {
+  .yc-shell .big-sheet { top: max(12px, var(--tb-h)); bottom: 12px; }
+  .yc-shell .big-sheet .srail :is(h1, h2) { margin-bottom: 14px; font-size: 30px; }
+}
+@media (max-width: 820px) {
+  .yc-shell .big-sheet { flex-direction: column; top: 16px; bottom: 16px; left: 16px; right: 16px; }
+  .yc-shell .big-sheet .srail { width: auto; flex: none; flex-flow: row wrap; align-items: center; gap: 12px 8px; overflow: visible; padding: 18px 16px 14px; border-right: 0; border-bottom: 1px solid var(--yc-border-default); }
+  .yc-shell :is(.sheet-sources, .sheet-approvals) .srail { display: flex; }
+  .yc-shell .big-sheet .srail :is(h1, h2) { flex: 1 0 100%; margin: 4px 64px 2px 4px; font-size: 32px; }
+  .yc-shell .big-sheet .find { flex: 1 0 100%; margin: 0; }
+  .yc-shell .ideas .sseg { flex: 0 0 calc(100% - 64px); max-width: 360px; margin: 0; }
+  .yc-shell .big-sheet .srail nav:not(.sseg) { flex: 1; min-width: 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .yc-shell .big-sheet .srail nav::-webkit-scrollbar { display: none; }
+  .yc-shell .big-sheet .srail nav:not(.sseg) { padding-right: 32px; }
+  .yc-shell .big-sheet .srail nav:not(.sseg):where([data-more]) { mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent); }
+  .yc-shell .big-sheet .srail nav:not(.sseg) :is(a, button) { flex: none; width: auto; min-height: 40px; padding: 0 14px; border-radius: var(--yc-radius-pill); box-shadow: inset 0 0 0 1px var(--yc-border-default); white-space: nowrap; }
+  .yc-shell .big-sheet .srail nav small { margin-left: 6px; max-width: none; }
+  .yc-shell .big-sheet .smain { position: static; padding: 20px 16px 28px; }
+  .yc-shell .ideas .list-note { margin-right: 0; }
+  .yc-shell .where { display: block; overflow-y: auto; overscroll-behavior: contain; }
+  .yc-shell .where .left { min-height: 320px; }
+  .yc-shell .where .right { overflow: visible; padding: 24px 16px 28px; }
+}
+@media (max-width: 560px) {
+  .yc-shell .big-sheet { inset: 0; border-radius: 0; }
+  .yc-shell .big-sheet .srail { padding: calc(14px + var(--safe-t)) 12px 12px; }
+  .yc-shell .big-sheet .srail :is(h1, h2) { display: flex; align-items: center; min-height: 44px; margin-top: -4px; margin-bottom: 12px; font-size: 30px; }
+  .yc-shell .big-sheet .sx { top: calc(10px + var(--safe-t)); right: 10px; }
+  .yc-shell .big-sheet .smain { padding-bottom: calc(28px + var(--safe-b)); }
+  .yc-shell .where .left { padding-top: calc(24px + var(--safe-t)); }
+  .yc-shell .where .right { padding-bottom: calc(28px + var(--safe-b)); }
+  .yc-shell .ideas .cards { grid-template-columns: minmax(0, 1fr); }
+}
+@media (pointer: coarse) {
+  .yc-shell .big-sheet .srail nav:not(.sseg) :is(a, button), .yc-shell .big-sheet .yc-btn.small { min-height: 44px; height: auto; }
+  .yc-shell .ideas :is(.sseg a, .wchip, .see-all) { height: 44px; min-height: 44px; }
+  .yc-shell .ideas .like { height: 44px; min-width: 44px; }
+  .yc-shell .ideas .said a { min-height: 44px; }
+  .yc-shell .ideas .rep label { min-height: 44px; }
+}

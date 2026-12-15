@@ -1,0 +1,194 @@
+[
+  {
+    "source": "reddit",
+    "id": "feed.list",
+    "title": "List a feed",
+    "description": "Posts from your home feed, or from one subreddit when you name it, through old.reddit.com: title, subreddit, author, score, number of comments, time posted and links. Promoted posts are left out. It follows the \"next\" link until it has the number you asked for (25 a page).",
+    "effect": "read",
+    "input": {
+      "type": "object",
+      "properties": {
+        "subreddit": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_]{2,21}$"
+        },
+        "sort": {
+          "enum": [
+            "hot",
+            "new",
+            "top",
+            "rising"
+          ]
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "limit"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "source": "reddit",
+    "id": "post.comments",
+    "title": "List a post's comments",
+    "description": "Opens one post on old.reddit.com by its id and lists the comments the page shows (nested replies included, in page order): author, text, score, time posted, the parent comment and a link. Collapsed \"load more comments\" are not expanded, and placeholder rows without a comment id are left out. Deleted comments have an empty author; hidden scores read as null; top-level comments have an empty parentId.",
+    "effect": "read",
+    "input": {
+      "type": "object",
+      "properties": {
+        "post": {
+          "type": "string",
+          "pattern": "^[a-z0-9]{4,12}$",
+          "description": "The post id, as in /comments/<id>/ (without t3_)."
+        },
+        "sort": {
+          "enum": [
+            "confidence",
+            "top",
+            "new",
+            "controversial",
+            "old",
+            "qa"
+          ]
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500
+        }
+      },
+      "required": [
+        "post",
+        "limit"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "source": "reddit",
+    "id": "search.list",
+    "title": "Search posts",
+    "description": "The first page of posts matching a search, in all of Reddit or in one subreddit, through old.reddit.com: title, subreddit, author, score, number of comments, time posted and links.",
+    "effect": "read",
+    "input": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "subreddit": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_]{2,21}$"
+        },
+        "sort": {
+          "enum": [
+            "relevance",
+            "new",
+            "top",
+            "comments"
+          ]
+        },
+        "time": {
+          "enum": [
+            "hour",
+            "day",
+            "week",
+            "month",
+            "year",
+            "all"
+          ]
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "source": "x",
+    "id": "home.list",
+    "title": "List your timeline",
+    "description": "Posts from your \"For you\" timeline, in the order X shows them: who posted, the text, the time and the link. Ads (posts without a time) are left out; a repost shows the original post. It scrolls until it has the number you asked for, or for at most half a minute.",
+    "effect": "read",
+    "input": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "limit"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "source": "x",
+    "id": "profile.posts",
+    "title": "List a profile's latest posts",
+    "description": "The latest posts on one profile's Posts tab, by its handle (without the @), in the order X shows them: the text, the time and the link, plus who posted it (a repost shows the original post and its author; a pinned post may come first). Ads (posts without a time) are left out. It scrolls until it has the number you asked for, or for at most half a minute.",
+    "effect": "read",
+    "input": {
+      "type": "object",
+      "properties": {
+        "handle": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_]{1,15}$"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "handle",
+        "limit"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "source": "gmail",
+    "id": "inbox.list",
+    "title": "List inbox",
+    "description": "The first page of your inbox as Gmail shows it (its first tab, when you use tabs): sender, subject, the start of the text, time received and whether it is unread.",
+    "effect": "read",
+    "input": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    }
+  },
+  {
+    "source": "gmail",
+    "id": "mail.open",
+    "title": "Open a mail",
+    "description": "Opens one mail by its id (as inbox.list gives it) and reads its sender, subject, time sent and text. When the id is a conversation with several mails, it reads the mail with that id if Gmail shows it opened, otherwise the first opened mail of the conversation (usually the latest).",
+    "effect": "read",
+    "input": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{6,32}$"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    }
+  }
+]

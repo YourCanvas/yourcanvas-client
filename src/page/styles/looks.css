@@ -1,0 +1,168 @@
+:root,
+[data-look="dark"] {
+  color-scheme: dark;
+  --yc-surface-canvas: #161a24;
+  --yc-surface-fill: #161a24;
+  --yc-surface-panel: rgb(18 22 32 / 0.86);
+  --yc-surface-blur: none;
+  --yc-surface-panel-blur: blur(40px) saturate(1.35);
+  --yc-surface-rail: rgb(255 255 255 / 0.03);
+  --yc-surface-box: rgb(26 32 44 / 0.42);
+  --yc-surface-well: rgb(8 10 18 / 0.45);
+  --yc-surface-tile: rgb(255 255 255 / 0.06);
+  --yc-surface-tile-solid: #1f2430;
+  --yc-surface-raised: #262c3a;
+  --yc-surface-field: rgb(255 255 255 / 0.08);
+  --yc-surface-dialog: #161a24;
+  --yc-surface-overlay: rgb(8 10 18 / 0.62);
+  --yc-text-primary: #ffffff;
+  --yc-text-secondary: rgb(255 255 255 / 0.84);
+  --yc-text-muted: rgb(255 255 255 / 0.7);
+  --yc-text-inverse: #14151a;
+  --yc-text-on-accent: #14151a;
+  --yc-border-default: rgb(255 255 255 / 0.14);
+  --yc-border-control: rgb(255 255 255 / 0.42);
+  --yc-border-strong: var(--yc-border-control);
+  --yc-accent-default: #ffffff;
+  --yc-accent-hover: #e6e8ee;
+  --yc-accent-marker: #ffd27a;
+  --yc-accent-marker-soft: rgb(255 210 122 / 0.22);
+  --yc-emphasis-default: #ffd27a;
+  --yc-emphasis-text: #ffd27a;
+  --yc-attention-surface: rgb(255 210 122 / 0.14);
+  --yc-attention-border: rgb(255 210 122 / 0.5);
+  --yc-attention-text: #ffe2a8;
+  --yc-like: #ff7a8a;
+  --yc-focus-ring: #9fd0ff;
+  --yc-status-info: #9fd0ff;
+  --yc-status-success: #8ee6c1;
+  --yc-status-warning: #ffd27a;
+  --yc-status-danger: #ff9b8a;
+  --yc-status-info-surface: rgb(159 208 255 / 0.14);
+  --yc-status-success-surface: rgb(142 230 193 / 0.14);
+  --yc-status-warning-surface: rgb(255 210 122 / 0.14);
+  --yc-status-danger-surface: rgb(255 155 138 / 0.16);
+  --yc-state-hover: rgb(255 255 255 / 0.08);
+  --yc-state-pressed: rgb(255 255 255 / 0.14);
+}
+
+[data-look="paper"],
+[data-look="glass"] :is(.yc-dialog, .yc-trusted) {
+  color-scheme: light;
+  --yc-surface-canvas: #fbfaf6;
+  --yc-surface-fill: #fbfaf6;
+  --yc-surface-panel: #fbfaf6;
+  --yc-surface-blur: none;
+  --yc-surface-panel-blur: none;
+  --yc-surface-rail: #f3f0e8;
+  --yc-surface-box: #fffefa;
+  --yc-surface-well: #f3f0e8;
+  --yc-surface-tile: #fffefa;
+  --yc-surface-tile-solid: #fffefa;
+  --yc-surface-raised: #fffefa;
+  --yc-surface-field: #ffffff;
+  --yc-surface-dialog: #fffefa;
+  --yc-text-primary: #1c1b18;
+  --yc-text-secondary: rgb(28 27 24 / 0.8);
+  --yc-text-muted: rgb(28 27 24 / 0.68);
+  --yc-text-inverse: #fbfaf6;
+  --yc-text-on-accent: #fbfaf6;
+  --yc-border-default: #dfdace;
+  --yc-border-control: #8a8476;
+  --yc-border-strong: var(--yc-border-control);
+  --yc-accent-default: #1c1b18;
+  --yc-accent-hover: #403d37;
+  --yc-accent-marker: #a87500;
+  --yc-accent-marker-soft: rgb(242 179 0 / 0.18);
+  --yc-emphasis-default: #a87500;
+  --yc-emphasis-text: #7a5400;
+  --yc-attention-surface: #fff3c4;
+  --yc-attention-border: #b88600;
+  --yc-attention-text: #6b4a00;
+  --yc-like: #c8264f;
+  --yc-focus-ring: #1d5fa0;
+  --yc-status-info: #1d5fa0;
+  --yc-status-success: #276b42;
+  --yc-status-warning: #7a5400;
+  --yc-status-danger: #a93226;
+  --yc-status-info-surface: rgb(29 95 160 / 0.1);
+  --yc-status-success-surface: #e4f0e6;
+  --yc-status-warning-surface: #fff3c4;
+  --yc-status-danger-surface: #f9e6e2;
+  --yc-state-hover: rgb(28 27 24 / 0.06);
+  --yc-state-pressed: rgb(28 27 24 / 0.1);
+}
+
+[data-look="glass"] {
+  color-scheme: dark;
+  --yc-surface-canvas: #221d2a;
+  --yc-surface-fill: rgb(34 29 42 / 0.56);
+  --yc-surface-panel: rgb(34 29 42 / 0.62);
+  --yc-surface-blur: blur(44px) saturate(1.3);
+  --yc-surface-panel-blur: blur(44px) saturate(1.3);
+  --yc-surface-rail: rgb(255 255 255 / 0.04);
+  --yc-surface-box: rgb(255 255 255 / 0.05);
+  --yc-surface-well: rgb(0 0 0 / 0.25);
+  --yc-surface-tile: rgb(255 255 255 / 0.05);
+  --yc-surface-tile-solid: #2c2634;
+  --yc-surface-raised: #2c2634;
+  --yc-surface-field: rgb(255 255 255 / 0.1);
+  --yc-surface-dialog: #fffefa;
+  --yc-text-secondary: rgb(255 255 255 / 0.86);
+  --yc-text-muted: rgb(255 255 255 / 0.8);
+  --yc-border-default: rgb(255 255 255 / 0.2);
+  --yc-border-control: rgb(255 255 255 / 0.5);
+}
+
+[data-look="tinted"] {
+  color-scheme: dark;
+  --yc-surface-canvas: var(--yc-tint-top);
+  --yc-surface-fill: linear-gradient(170deg, var(--yc-tint-top), var(--yc-tint-bottom));
+  --yc-surface-panel: linear-gradient(170deg, var(--yc-tint-top), var(--yc-tint-bottom));
+  --yc-surface-blur: none;
+  --yc-surface-panel-blur: none;
+  --yc-surface-rail: rgb(255 255 255 / 0.04);
+  --yc-surface-box: rgb(255 255 255 / 0.04);
+  --yc-surface-well: rgb(0 0 0 / 0.25);
+  --yc-surface-tile: rgb(255 255 255 / 0.05);
+  --yc-surface-tile-solid: var(--yc-tint-raised);
+  --yc-surface-raised: var(--yc-tint-raised);
+  --yc-surface-dialog: var(--yc-tint-top);
+  --yc-border-default: rgb(255 255 255 / 0.16);
+  --yc-border-control: rgb(255 255 255 / 0.46);
+}
+
+:root,
+[data-look],
+[data-look="glass"] :is(.yc-dialog, .yc-trusted) {
+  --hover: var(--yc-state-hover);
+  --pressed: var(--yc-state-pressed);
+  --line: var(--yc-border-default);
+  --page-accent: var(--yc-accent-marker);
+}
+
+.yc-shell .big-sheet {
+  background: var(--yc-surface-fill);
+  -webkit-backdrop-filter: var(--yc-surface-blur);
+  backdrop-filter: var(--yc-surface-blur);
+  color: var(--yc-text-primary);
+}
+.yc-shell .dock-panel {
+  background: var(--yc-surface-panel);
+  -webkit-backdrop-filter: var(--yc-surface-panel-blur);
+  backdrop-filter: var(--yc-surface-panel-blur);
+}
+
+.yc-shell :is(.big-sheet, .dock-panel, .pop) {
+  --yc-border-strong: var(--yc-border-control);
+  --yc-font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+}
+.yc-shell :is(.big-sheet, .pop) :focus-visible { outline: 2px solid var(--yc-text-primary); outline-offset: 2px; }
+
+.yc-shell :is(.big-sheet, .dock-panel) .yc-btn--light:not(.where .left *) {
+  --btn-ink: var(--yc-text-on-accent); --btn-bg: var(--yc-accent-default); --btn-ring: var(--yc-text-primary);
+}
+.yc-shell :is(.big-sheet, .dock-panel) .yc-btn--glass:not(.where .left *) {
+  --btn-ink: var(--yc-text-primary); --btn-bg: var(--yc-surface-field); --btn-ink-on: var(--yc-text-on-accent); --btn-bg-on: var(--yc-accent-default);
+  --btn-ring: var(--yc-text-primary); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 0 0 1.5px var(--yc-border-control);
+}

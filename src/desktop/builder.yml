@@ -1,0 +1,76 @@
+appId: ai.yourcanvas.client
+productName: Your Canvas
+copyright: Copyright © 2026 Your Canvas
+icon: icon.png
+electronDist: node_modules/electron/dist
+npmRebuild: false
+directories:
+  output: build
+  buildResources: src/desktop
+files:
+  - package.json
+  - build/desktop/main.mjs
+  - dist/**/*
+  - "!node_modules{,/**/*}"
+extraResources:
+  - from: src/desktop/icon-full.png
+    to: icon-full.png
+  - from: build/release
+    to: release
+# The fuses keep other programs from using the app as a tool (Electron checks no asar hash on Linux). Cookie encryption
+# stays off: the window keeps no cookies, and it would put a key in the person's keychain.
+protocols:
+  - name: YourCanvas
+    schemes: [yourcanvas]
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+  grantFileProtocolExtraPrivileges: false
+  enableCookieEncryption: false
+mac:
+  target:
+    - target: dir
+      arch: [arm64]
+  category: public.app-category.productivity
+  minimumSystemVersion: "13.0"
+  identity: null
+  notarize: false
+dmg:
+  artifactName: yourcanvas-${version}-mac-${arch}.${ext}
+  title: Your Canvas
+  background: dmg/background.png
+  iconSize: 128
+  contents:
+    - { x: 180, y: 204, type: file }
+    - { x: 480, y: 204, type: link, path: /Applications }
+  sign: false
+  writeUpdateInfo: false
+# The AppImage with the static runtime, which needs no FUSE on the person's Linux (Ubuntu 24.04 has no FUSE 2).
+toolsets:
+  appimage: "1.0.3"
+nsis:
+  include: src/desktop/installer.nsh
+win:
+  target: nsis
+  icon: icon-full.png
+  artifactName: yourcanvas-${version}-windows-${arch}.${ext}
+linux:
+  target: [AppImage, deb]
+  icon: icon-full.png
+  category: Utility
+  artifactName: yourcanvas-${version}-linux-${arch}.${ext}
+deb:
+  maintainer: Your Canvas
+  synopsis: Your own interface to the internet
+  description: Describe what you want to see or get done, and an assistant builds it on your canvas and keeps it going.
+  afterInstall: src/desktop/deb-after-install.sh
+  afterRemove: src/desktop/deb-after-remove.sh
+  # Electron's window class is the package name (no desktopName), as in the AppImage's own entry. The icon by its
+  # path: the theme's hicolor has no 1024x1024 folder, so the one electron-builder installs there is never found.
+  desktop:
+    entry:
+      StartupWMClass: yourcanvas
+      Icon: /opt/Your Canvas/resources/icon-full.png

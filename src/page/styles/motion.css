@@ -1,0 +1,45 @@
+:root {
+  --m-out: cubic-bezier(.2, .7, .2, 1);
+  --m-in: cubic-bezier(.45, 0, .55, .3);
+  --m-slide: var(--yc-ease-slide, cubic-bezier(.3, .75, 0, 1));
+  --m-fast: .18s;
+  --m-quick: .25s;
+  --m-enter: .4s;
+  --m-long: .6s;
+  --m-step: 30ms;
+  --m-leave: .2s;
+  --m-frame: var(--m-enter);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .m-stagger > * { animation: m-rise var(--m-enter) var(--m-out) both; animation-delay: calc(.02s + min(var(--i, 0), 8) * var(--m-step)); }
+  .m-frame { animation: m-frame-in var(--m-frame) var(--m-out) .05s both; }
+  .m-leave .m-stagger > * { animation: m-fall var(--m-leave) var(--m-in) both; }
+  .m-leave .m-frame { animation: m-frame-out var(--m-leave) var(--m-in) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .m-stagger, .m-frame { animation: m-fade-in .3s both; }
+  .m-leave .m-stagger, .m-leave .m-frame { animation: m-fade-out .15s both; }
+}
+@keyframes m-rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes m-rise-m { from { opacity: 0; transform: translateY(10px); } }
+@keyframes m-rise-s { from { opacity: 0; transform: translateY(6px); } }
+@keyframes m-fall { to { opacity: 0; transform: translateY(14px); } }
+@keyframes m-drop { to { opacity: 0; transform: translateY(8px) scale(.98); } }
+@keyframes m-frame-in { from { opacity: 0; transform: translateY(18px) scale(.985); } }
+@keyframes m-frame-out { to { opacity: 0; transform: translateY(-12px) scale(.985); } }
+@keyframes m-pop { from { opacity: 0; transform: translateY(-6px) scale(.98); } }
+@keyframes m-fade-in { from { opacity: 0; } }
+@keyframes m-fade-out { to { opacity: 0; } }
+@keyframes m-spin { to { rotate: 360deg; } }
+@keyframes m-roll-in { from { transform: translateY(100%); opacity: 0; } }
+@keyframes m-grow-y { from { transform: scaleY(.05); } }
+@keyframes m-grow-x { from { transform: scaleX(0); } }
+@keyframes m-tick { 40% { transform: scale(1.9); } }
+@keyframes m-bump { 40% { transform: translateY(-3px) scale(1.12); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .m-no-starting-style .yc-shell .big-sheet:not(.out) { animation: m-rise var(--m-enter) var(--m-out) backwards; }
+  .m-no-starting-style .yc-shell .ideas-dim:not(.out) { animation: m-fade-in var(--m-quick) backwards; }
+  .m-no-starting-style .yc-shell .toast:not(.out) { animation: m-rise var(--m-enter) var(--m-out) backwards; }
+}

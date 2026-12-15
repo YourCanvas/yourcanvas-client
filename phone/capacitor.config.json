@@ -1,0 +1,22 @@
+{
+  "appId": "ai.yourcanvas.app",
+  "appName": "Your Canvas",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#2b2631"
+  },
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK",
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "cover"
+    },
+    "Keyboard": {
+      "resize": "native"
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_notice"
+    }
+  }
+}

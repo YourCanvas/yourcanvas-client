@@ -1,0 +1,37 @@
+YourCanvas client
+Copyright (C) 2026 The YourCanvas authors
+
+Except where a directory or file says otherwise below, this program is free
+software: you can redistribute it and/or modify it under the terms of the GNU
+Affero General Public License as published by the Free Software Foundation,
+either version 3 of the License, or (at your option) any later version.
+
+Additional permissions under section 7 of the GNU Affero General Public
+License apply: see LICENSE-APP-STORE and LICENSE-EXTENSIONS.
+
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for more
+details.
+
+You should have received a copy of the GNU Affero General Public License along
+with this program (see LICENSE). If not, see <https://www.gnu.org/licenses/>.
+
+Directories with their own LICENSE file, such as
+src/page/security/recovery-words, are licensed under the terms in that file
+(MIT).
+
+The fonts in src/page/fonts each keep their own licence (SIL Open Font License
+1.1), in the file beside them.
+
+The wall photos in src/page/wall are not under these licences; each keeps its
+own, listed with its author and source in src/page/wall/LICENSES.
+
+The Gradle wrapper in phone/android (gradlew, gradlew.bat and gradle/wrapper)
+is Gradle's, under the Apache License 2.0.
+
+The widget files in test/fixtures/widgets are copies of the gallery's, under
+the MIT License in that directory's LICENSE.
+
+"YourCanvas" and the YourCanvas logo are trademarks. These licenses do not
+grant permission to use them.

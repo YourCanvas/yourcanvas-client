@@ -1,0 +1,26 @@
+.fb-sheet { width: min(32rem, calc(100vw - 2rem)); }
+.fb-form { gap: 16px; }
+.fb-lead { margin: 0; color: var(--yc-text-secondary); font-size: 14.5px; line-height: 1.45; }
+.cv-form .in.fb-text { height: auto; min-height: 136px; padding: 12px 14px; font: 500 16px/1.45 var(--yc-font-body); resize: vertical; display: block; }
+.cv-form .in.fb-text:disabled { opacity: .7; }
+.fb-form .enc-check { padding: 10px 14px; }
+.fb-link { min-height: 32px; padding: 0; border: 0; background: none; color: var(--yc-text-secondary); font: 500 13.5px var(--yc-font-body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; justify-self: start; }
+.fb-link:hover { color: var(--yc-text-primary); }
+.fb-link:focus-visible { outline: 2px solid var(--yc-text-primary); outline-offset: 3px; border-radius: 4px; }
+.fb-quiet { margin: 0; color: var(--yc-text-secondary); font-size: 13.5px; line-height: 1.4; }
+.fb-form .oops { display: flex; gap: 8px; align-items: flex-start; font-weight: 550; }
+.fb-form .oops svg { width: 18px; height: 18px; flex: none; margin-top: 1px; }
+.fb-diag .yc-dialog-inner { gap: 14px; }
+.fb-sum { margin: 0; color: var(--yc-text-secondary); font: 550 14px/1.4 var(--yc-font-body); }
+.fb-sum span span { white-space: nowrap; }
+.fb-log { margin: 0; min-height: 120px; max-height: 330px; overflow: auto; padding: 12px 14px; border-radius: 12px; background: var(--yc-surface-field); box-shadow: inset 0 0 0 1px var(--yc-border-default);
+  color: var(--yc-text-primary); font: 500 12.5px/1.55 var(--yc-font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.fb-log:focus-visible { outline: 3px solid var(--yc-focus-ring); outline-offset: 2px; }
+.fb-log b { display: block; font: 650 13px/1.4 var(--yc-font-body); margin: 0 0 4px; }
+.fb-log > span:not(:first-child) b { margin-top: 12px; }
+.fb-log .fb-x { background: color-mix(in srgb, var(--yc-text-primary) 11%, transparent); color: inherit; border-radius: 4px; padding: 0 3px; }
+.fb-safe { margin: 0; display: flex; gap: 8px; align-items: center; color: var(--yc-text-secondary); font-size: 13.5px; }
+.fb-safe svg { width: 18px; height: 18px; flex: none; }
+.fb-note { margin: 0; display: flex; gap: 10px; align-items: flex-start; padding: 10px 14px; border-radius: 12px; background: var(--yc-surface-well); font-size: 14px; }
+.fb-note svg { width: 18px; height: 18px; flex: none; margin-top: 1px; color: var(--yc-text-secondary); }
+.fb-said { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -1,0 +1,500 @@
+[
+ {
+  "source": "gmail",
+  "id": "inbox.list",
+  "output": {
+   "type": "object",
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1
+       },
+       "from": {
+        "type": "string"
+       },
+       "fromAddress": {
+        "type": "string"
+       },
+       "subject": {
+        "type": "string"
+       },
+       "snippet": {
+        "type": "string"
+       },
+       "receivedAt": {
+        "type": "string",
+        "minLength": 1
+       },
+       "unread": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "id",
+       "from",
+       "fromAddress",
+       "subject",
+       "snippet",
+       "receivedAt",
+       "unread"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "items"
+   ],
+   "additionalProperties": false
+  },
+  "sample": {
+   "items": [
+    {
+     "id": "19a4c2e8f01b7d33",
+     "from": "Jan de Vries",
+     "fromAddress": "jan@verhuurutrecht.nl",
+     "subject": "Boiler service on Thursday",
+     "snippet": "Hi Anna, the installer can come on Thursday or Friday morning between 9 and 12. Which suits you better? Jan",
+     "receivedAt": "2026-11-19T07:12:00.000Z",
+     "unread": true
+    },
+    {
+     "id": "19a4b91d22c0e815",
+     "from": "Studio Haven",
+     "fromAddress": "facturen@studiohaven.nl",
+     "subject": "Invoice November",
+     "snippet": "Dear Anna, attached is the invoice for November, € 240, due on Friday 21 November.",
+     "receivedAt": "2026-11-18T15:42:00.000Z",
+     "unread": false
+    }
+   ]
+  }
+ },
+ {
+  "source": "gmail",
+  "id": "mail.open",
+  "output": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "from": {
+     "type": "string"
+    },
+    "fromAddress": {
+     "type": "string",
+     "minLength": 1
+    },
+    "subject": {
+     "type": "string"
+    },
+    "sentAt": {
+     "type": "string",
+     "minLength": 1
+    },
+    "text": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "from",
+    "fromAddress",
+    "subject",
+    "sentAt",
+    "text"
+   ],
+   "additionalProperties": false
+  },
+  "sample": {
+   "id": "19a4c2e8f01b7d33",
+   "from": "Jan de Vries",
+   "fromAddress": "jan@verhuurutrecht.nl",
+   "subject": "Boiler service on Thursday",
+   "sentAt": "2026-11-19T07:12:00.000Z",
+   "text": "Hi Anna,\n\nThe installer can come on Thursday or Friday morning between 9 and 12. Which suits you better?\n\nJan"
+  }
+ },
+ {
+  "source": "reddit",
+  "id": "feed.list",
+  "output": {
+   "type": "object",
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^t3_"
+       },
+       "title": {
+        "type": "string",
+        "minLength": 1
+       },
+       "subreddit": {
+        "type": "string",
+        "minLength": 1
+       },
+       "author": {
+        "type": "string"
+       },
+       "score": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "comments": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "created": {
+        "type": "string",
+        "minLength": 1
+       },
+       "link": {
+        "type": "string",
+        "minLength": 1
+       },
+       "permalink": {
+        "type": "string",
+        "pattern": "^https://old\\.reddit\\.com/"
+       }
+      },
+      "required": [
+       "id",
+       "title",
+       "subreddit",
+       "author",
+       "score",
+       "comments",
+       "created",
+       "link",
+       "permalink"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "items"
+   ],
+   "additionalProperties": false
+  },
+  "sample": {
+   "items": [
+    {
+     "id": "t3_1h8k2q",
+     "title": "Fewer trains between Utrecht and Amersfoort this weekend",
+     "subreddit": "Netherlands",
+     "author": "spoorfan",
+     "score": 412,
+     "comments": 88,
+     "created": "2026-11-19T06:30:00.000Z",
+     "link": "https://old.reddit.com/r/Netherlands/comments/1h8k2q/fewer_trains/",
+     "permalink": "https://old.reddit.com/r/Netherlands/comments/1h8k2q/fewer_trains/"
+    },
+    {
+     "id": "t3_1h8j0x",
+     "title": "Best bakery in Utrecht for a Sunday?",
+     "subreddit": "Utrecht",
+     "author": "broodje_kaas",
+     "score": null,
+     "comments": null,
+     "created": "2026-11-18T20:05:00.000Z",
+     "link": "https://old.reddit.com/r/Utrecht/comments/1h8j0x/best_bakery/",
+     "permalink": "https://old.reddit.com/r/Utrecht/comments/1h8j0x/best_bakery/"
+    }
+   ]
+  }
+ },
+ {
+  "source": "reddit",
+  "id": "post.comments",
+  "output": {
+   "type": "object",
+   "properties": {
+    "comments": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^t1_"
+       },
+       "author": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       },
+       "score": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "created": {
+        "type": "string",
+        "minLength": 1
+       },
+       "parentId": {
+        "type": "string"
+       },
+       "permalink": {
+        "type": "string",
+        "pattern": "^https://old\\.reddit\\.com/"
+       }
+      },
+      "required": [
+       "id",
+       "author",
+       "text",
+       "score",
+       "created",
+       "parentId",
+       "permalink"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "comments"
+   ],
+   "additionalProperties": false
+  },
+  "sample": {
+   "comments": [
+    {
+     "id": "t1_m2k9a1",
+     "author": "utrechter",
+     "text": "NS says the work runs until Monday 06:00, buses go every 15 minutes from Utrecht Centraal.",
+     "score": 57,
+     "created": "2026-11-19T07:01:00.000Z",
+     "parentId": "t3_1h8k2q",
+     "permalink": "https://old.reddit.com/r/Netherlands/comments/1h8k2q/fewer_trains/m2k9a1/"
+    }
+   ]
+  }
+ },
+ {
+  "source": "reddit",
+  "id": "search.list",
+  "output": {
+   "type": "object",
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^t3_"
+       },
+       "title": {
+        "type": "string",
+        "minLength": 1
+       },
+       "subreddit": {
+        "type": "string",
+        "minLength": 1
+       },
+       "author": {
+        "type": "string"
+       },
+       "score": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "comments": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "created": {
+        "type": "string",
+        "minLength": 1
+       },
+       "link": {
+        "type": "string",
+        "minLength": 1
+       },
+       "permalink": {
+        "type": "string",
+        "pattern": "^https://old\\.reddit\\.com/"
+       }
+      },
+      "required": [
+       "id",
+       "title",
+       "subreddit",
+       "author",
+       "score",
+       "comments",
+       "created",
+       "link",
+       "permalink"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "items"
+   ],
+   "additionalProperties": false
+  },
+  "sample": {
+   "items": []
+  }
+ },
+ {
+  "source": "x",
+  "id": "home.list",
+  "output": {
+   "type": "object",
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[0-9]+$"
+       },
+       "handle": {
+        "type": "string",
+        "minLength": 1
+       },
+       "name": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       },
+       "postedAt": {
+        "type": "string",
+        "minLength": 1
+       },
+       "link": {
+        "type": "string",
+        "pattern": "^https://x\\.com/"
+       }
+      },
+      "required": [
+       "id",
+       "handle",
+       "name",
+       "text",
+       "postedAt",
+       "link"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "items"
+   ],
+   "additionalProperties": false
+  },
+  "sample": {
+   "items": [
+    {
+     "id": "1858203947120394752",
+     "handle": "NS_online",
+     "name": "NS",
+     "text": "This weekend fewer trains run between Utrecht Centraal and Amersfoort Centraal because of work on the line. Plan your journey in the app.",
+     "postedAt": "2026-11-19T08:00:00.000Z",
+     "link": "https://x.com/NS_online/status/1858203947120394752"
+    },
+    {
+     "id": "1858199912002035712",
+     "handle": "annadevries",
+     "name": "",
+     "text": "Three days of rain in Utrecht and the canals are the fullest I've seen them.",
+     "postedAt": "2026-11-18T19:10:00.000Z",
+     "link": "https://x.com/annadevries/status/1858199912002035712"
+    }
+   ]
+  }
+ },
+ {
+  "source": "x",
+  "id": "profile.posts",
+  "output": {
+   "type": "object",
+   "properties": {
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[0-9]+$"
+       },
+       "handle": {
+        "type": "string",
+        "minLength": 1
+       },
+       "text": {
+        "type": "string"
+       },
+       "postedAt": {
+        "type": "string",
+        "minLength": 1
+       },
+       "link": {
+        "type": "string",
+        "pattern": "^https://x\\.com/"
+       }
+      },
+      "required": [
+       "id",
+       "handle",
+       "text",
+       "postedAt",
+       "link"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "items"
+   ],
+   "additionalProperties": false
+  },
+  "sample": {
+   "items": [
+    {
+     "id": "1858199912002035712",
+     "handle": "annadevries",
+     "text": "Three days of rain in Utrecht and the canals are the fullest I've seen them.",
+     "postedAt": "2026-11-18T19:10:00.000Z",
+     "link": "https://x.com/annadevries/status/1858199912002035712"
+    }
+   ]
+  }
+ }
+]

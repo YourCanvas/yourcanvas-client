@@ -1,0 +1,66 @@
+.yc-shell .cn-note {
+  display: flex; align-items: flex-start; gap: 12px; padding: 14px 18px; border-radius: 18px;
+  background: var(--yc-attention-surface); box-shadow: inset 0 0 0 1px var(--yc-attention-border);
+}
+.yc-shell .cn-note > .ico { flex: none; display: block; width: 20px; height: 20px; margin-top: 1px; color: var(--yc-attention-text); }
+.yc-shell .cn-note svg { display: block; width: 20px; height: 20px; }
+.yc-shell .cn-note p { display: grid; gap: 2px; margin: 0; font-size: 15px; line-height: 1.45; }
+.yc-shell .cn-note b { font-weight: 650; }
+.yc-shell .cn-keep { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 0 4px; font-size: 14px; line-height: 1.45; color: var(--yc-text-secondary); }
+.yc-shell .cn-keep > .ico { flex: none; display: block; width: 18px; height: 18px; margin-top: 1px; }
+.yc-shell .cn-keep svg { display: block; width: 18px; height: 18px; }
+.yc-shell .cn-label { font-size: 13px; }
+.yc-shell .cn-address { display: block; margin: 1px 0 2px; font: 500 14px/1.5 ui-monospace, Menlo, monospace; letter-spacing: .01em; overflow-wrap: anywhere; }
+.yc-shell .cn-said { margin: 0 4px; }
+.yc-shell .cn-spin { display: block; width: 20px; height: 20px; border-radius: 50%; border: 2px solid color-mix(in srgb, currentColor 25%, transparent); border-top-color: currentColor; }
+@media (prefers-reduced-motion: no-preference) { .yc-shell .cn-spin { animation: m-spin .8s linear infinite; } }
+.yc-shell .cn-ask { padding: 22px 26px 24px; border-radius: var(--yc-radius-l, 24px); background: var(--yc-surface-tile-solid); box-shadow: inset 0 0 0 1px var(--yc-border-control); }
+.yc-shell .cn-ask h2 { margin: 0; font: var(--yc-weight-display, 400) 24px/1.2 var(--yc-font-display); }
+.yc-shell .cn-ask > p { margin: 8px 0 0; font-size: 15.5px; line-height: 1.45; }
+.yc-shell .cn-ask > p.cn-keep { margin: 10px 0 0; }
+.yc-shell .cn-ask .yc-actions { margin-top: 18px; }
+@media (max-width: 560px) {
+  .yc-shell .cn-ask { padding: 20px 18px; }
+  .yc-shell .cn-ask .yc-actions > .yc-button { flex: 1; }
+}
+
+.yc-shell .cv-rail .away-mark { position: relative; }
+.yc-shell .away-card {
+  position: fixed; z-index: 30; left: 0; top: 0; width: min(292px, calc(100vw - 24px)); padding: 16px 16px 6px; border-radius: var(--yc-radius-m);
+  background: var(--yc-surface-raised); color: var(--yc-text-primary); box-shadow: inset 0 0 0 1px var(--yc-border-default), 0 24px 60px rgba(6, 8, 14, .4);
+  font: 400 14.5px/1.45 var(--yc-font-text);
+}
+@media (prefers-reduced-motion: no-preference) { .yc-shell .away-card { animation: m-pop var(--m-quick) var(--m-out) backwards; } }
+.yc-shell .away-card b { display: flex; align-items: center; gap: 9px; font-weight: 650; font-size: 16px; }
+.yc-shell .away-card b .ico, .yc-shell .away-card b svg { display: block; width: 20px; height: 20px; }
+.yc-shell .away-card p { margin: 6px 0 0; color: var(--yc-text-secondary); }
+.yc-shell .away-card a {
+  display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin-top: 10px; border-top: 1px solid var(--yc-border-default);
+  color: inherit; font-weight: 650; font-size: 15px; text-decoration: none;
+}
+.yc-shell .away-card a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.yc-shell .away-card a svg { display: block; width: 18px; height: 18px; }
+
+.add-device[data-both] .add-device-link { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.add-device-keep { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: 0.875rem; color: var(--yc-text-secondary); }
+.add-device-keep > .ico, .add-device-keep svg { flex: none; display: block; width: 18px; height: 18px; }
+.add-device-fold { border-radius: 14px; background: var(--yc-surface-tile); }
+.add-device-fold > button {
+  all: unset; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; width: 100%; min-height: 44px; padding: 10px 14px;
+  border-radius: 14px; font-size: 14px; cursor: pointer;
+}
+.add-device-fold > button:focus-visible { outline: 2px solid var(--yc-focus-ring, currentColor); outline-offset: 2px; }
+.add-device-fold > button b { font-weight: 650; }
+.add-device-fold > button span { color: var(--yc-text-secondary); }
+.add-device-fold > button > .ico { margin-left: auto; display: block; }
+.add-device-fold > button svg { display: block; width: 18px; height: 18px; }
+.add-device-fold[data-open] > button > .ico { rotate: 90deg; }
+.add-device-foldin { display: grid; justify-items: start; gap: 12px; padding: 4px 14px 14px; border-top: 1px solid var(--yc-border-default); }
+.add-device-where { margin-top: 10px; font-weight: 650; font-size: 14px; }
+.add-device-seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 22px; background: var(--yc-surface-field); }
+.add-device-seg > button {
+  all: unset; box-sizing: border-box; display: flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 18px;
+  font-weight: 650; font-size: 14.5px; cursor: pointer;
+}
+.add-device-seg > button[aria-checked="true"] { background: var(--yc-accent-default); color: var(--yc-text-on-accent); }
+.add-device-seg > button:focus-visible { outline: 2px solid var(--yc-focus-ring, currentColor); outline-offset: 2px; }

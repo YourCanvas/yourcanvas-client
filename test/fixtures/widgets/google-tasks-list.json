@@ -1,0 +1,1002 @@
+{
+  "format": 14,
+  "id": "google-tasks-list",
+  "version": 2,
+  "group": "work",
+  "wall": "misty-forest",
+  "name": "A list in Google Tasks",
+  "line": "The open tasks on one of your Google Tasks lists, in your own order, with their dates. Tick one off from here. Every 15 minutes.",
+  "taskName": "Google Tasks list",
+  "when": {
+    "rrule": "FREQ=MINUTELY;INTERVAL=15"
+  },
+  "settings": {
+    "list": {
+      "kind": "choice",
+      "label": "List",
+      "options": [
+        {
+          "value": "~default",
+          "label": "My Tasks",
+          "hint": "Your default list"
+        }
+      ],
+      "from": {
+        "source": "google-tasks",
+        "operation": "lists.list",
+        "items": "items",
+        "value": "id",
+        "label": "title"
+      },
+      "default": "~default"
+    }
+  },
+  "steps": [
+    {
+      "id": "lists",
+      "source": "google-tasks",
+      "operation": "lists.list",
+      "input": {}
+    },
+    {
+      "id": "list",
+      "list": {
+        "from": [
+          {
+            "$from": "lists",
+            "items": "items"
+          }
+        ],
+        "where": [
+          {
+            "field": "id",
+            "equals": {
+              "$setting": "list"
+            }
+          }
+        ],
+        "limit": 1
+      }
+    },
+    {
+      "id": "tasks",
+      "source": "google-tasks",
+      "operation": "tasks.list",
+      "input": {
+        "taskListId": {
+          "$setting": "list"
+        },
+        "pageSize": 100
+      }
+    },
+    {
+      "id": "open",
+      "list": {
+        "from": [
+          {
+            "$from": "tasks",
+            "items": "items"
+          }
+        ],
+        "where": [
+          {
+            "field": "parentId",
+            "equals": null
+          }
+        ],
+        "orderBy": {
+          "field": "position",
+          "dir": "asc"
+        },
+        "limit": 50
+      }
+    }
+  ],
+  "tile": {
+    "label": "Tasks",
+    "view": {
+      "type": "col",
+      "gap": "sm",
+      "children": [
+        {
+          "type": "repeat",
+          "items": {
+            "$from": "list",
+            "path": "items"
+          },
+          "empty": "List not found",
+          "item": {
+            "type": "text",
+            "role": "kicker",
+            "value": {
+              "$item": "title"
+            },
+            "lines": 1,
+            "key": "value"
+          }
+        },
+        {
+          "type": "repeat",
+          "items": {
+            "$from": "open",
+            "path": "items"
+          },
+          "fill": true,
+          "divide": true,
+          "more": "{n} more",
+          "empty": "Nothing left on this list",
+          "item": {
+            "type": "row",
+            "gap": "sm",
+            "align": "base",
+            "tap": "open",
+            "children": [
+              {
+                "type": "text",
+                "role": "title",
+                "value": {
+                  "$item": "title"
+                },
+                "lines": 2,
+                "key": "text",
+                "grow": true
+              },
+              {
+                "type": "text",
+                "role": "meta",
+                "value": {
+                  "$item": "due",
+                  "as": "time"
+                },
+                "lines": 1,
+                "slot": "Date",
+                "tone": {
+                  "bad": {
+                    "any": [
+                      {
+                        "all": [
+                          {
+                            "field": "scheduledDate",
+                            "before": "now"
+                          },
+                          {
+                            "not": {
+                              "field": "scheduledDate",
+                              "day": "today"
+                            }
+                          },
+                          {
+                            "not": {
+                              "field": "scheduledDate",
+                              "day": "tomorrow"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "all": [
+                          {
+                            "field": "deadlineDate",
+                            "before": "now"
+                          },
+                          {
+                            "not": {
+                              "field": "deadlineDate",
+                              "day": "today"
+                            }
+                          },
+                          {
+                            "not": {
+                              "field": "deadlineDate",
+                              "day": "tomorrow"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "when": {
+                  "on": {
+                    "$item": "due"
+                  },
+                  "is": {
+                    "not": {
+                      "equals": null
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "detail": {
+      "view": {
+        "type": "repeat",
+        "items": {
+          "$from": "open",
+          "path": "items"
+        },
+        "divide": true,
+        "more": "{n} more",
+        "empty": "Nothing left on this list",
+        "item": {
+          "type": "row",
+          "gap": "sm",
+          "align": "base",
+          "tap": "open",
+          "children": [
+            {
+              "type": "text",
+              "role": "title",
+              "value": {
+                "$item": "title"
+              },
+              "lines": 2,
+              "key": "text",
+              "grow": true
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "value": {
+                "$item": "due",
+                "as": "time"
+              },
+              "lines": 1,
+              "slot": "Date",
+              "tone": {
+                "bad": {
+                  "any": [
+                    {
+                      "all": [
+                        {
+                          "field": "scheduledDate",
+                          "before": "now"
+                        },
+                        {
+                          "not": {
+                            "field": "scheduledDate",
+                            "day": "today"
+                          }
+                        },
+                        {
+                          "not": {
+                            "field": "scheduledDate",
+                            "day": "tomorrow"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "field": "deadlineDate",
+                          "before": "now"
+                        },
+                        {
+                          "not": {
+                            "field": "deadlineDate",
+                            "day": "today"
+                          }
+                        },
+                        {
+                          "not": {
+                            "field": "deadlineDate",
+                            "day": "tomorrow"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "when": {
+                "on": {
+                  "$item": "due"
+                },
+                "is": {
+                  "not": {
+                    "equals": null
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "open": {
+        "read": {
+          "source": "google-tasks",
+          "operation": "task.get",
+          "input": {
+            "taskId": {
+              "$item": "id"
+            }
+          }
+        },
+        "view": {
+          "type": "col",
+          "gap": "md",
+          "children": [
+            {
+              "type": "text",
+              "role": "head",
+              "value": {
+                "$open": "title"
+              },
+              "lines": 4
+            },
+            {
+              "type": "col",
+              "gap": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "parts": [
+                    "Planned ",
+                    {
+                      "$open": "scheduledDate",
+                      "as": "time"
+                    }
+                  ],
+                  "lines": 1,
+                  "tone": {
+                    "bad": {
+                      "all": [
+                        {
+                          "field": "scheduledDate",
+                          "before": "now"
+                        },
+                        {
+                          "not": {
+                            "field": "scheduledDate",
+                            "day": "today"
+                          }
+                        },
+                        {
+                          "not": {
+                            "field": "scheduledDate",
+                            "day": "tomorrow"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "when": {
+                    "on": {
+                      "$open": "scheduledDate"
+                    },
+                    "is": {
+                      "not": {
+                        "equals": null
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "text",
+                  "role": "meta",
+                  "parts": [
+                    "Deadline ",
+                    {
+                      "$open": "deadlineDate",
+                      "as": "time"
+                    }
+                  ],
+                  "lines": 1,
+                  "tone": {
+                    "bad": {
+                      "all": [
+                        {
+                          "field": "deadlineDate",
+                          "before": "now"
+                        },
+                        {
+                          "not": {
+                            "field": "deadlineDate",
+                            "day": "today"
+                          }
+                        },
+                        {
+                          "not": {
+                            "field": "deadlineDate",
+                            "day": "tomorrow"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "when": {
+                    "on": {
+                      "$open": "deadlineDate"
+                    },
+                    "is": {
+                      "not": {
+                        "equals": null
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "role": "body",
+              "value": {
+                "$open": "notes"
+              },
+              "when": {
+                "on": {
+                  "$open": "notes"
+                },
+                "is": {
+                  "matches": "\\S"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "role": "meta",
+              "value": "Open in Google Tasks",
+              "lines": 1,
+              "tap": {
+                "link": {
+                  "$open": "link"
+                }
+              },
+              "when": {
+                "on": {
+                  "$open": "link"
+                },
+                "is": {
+                  "not": {
+                    "equals": null
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "aside": {
+      "verb": "Done",
+      "act": {
+        "source": "google-tasks",
+        "operation": "task.complete",
+        "input": {
+          "taskId": {
+            "$item": "id"
+          }
+        }
+      },
+      "back": [
+        "updated"
+      ]
+    }
+  },
+  "size": {
+    "wide": {
+      "w": 2,
+      "h": 4
+    },
+    "medium": {
+      "w": 3,
+      "h": 6
+    },
+    "narrow": {
+      "w": 4,
+      "h": 8
+    }
+  },
+  "sample": {
+    "lists": {
+      "items": [
+        {
+          "id": "~default",
+          "title": "My Tasks",
+          "updated": "2026-12-06T08:00:00.000Z"
+        },
+        {
+          "id": "list-home",
+          "title": "Home",
+          "updated": "2026-12-05T08:00:00.000Z"
+        }
+      ]
+    },
+    "list": {
+      "items": [
+        {
+          "id": "~default",
+          "title": "My Tasks",
+          "updated": "2026-12-06T08:00:00.000Z"
+        }
+      ]
+    },
+    "tasks": {
+      "items": [
+        {
+          "id": "gl-1",
+          "title": "Oat milk",
+          "notes": "",
+          "listId": "~default",
+          "due": null,
+          "scheduledDate": null,
+          "scheduledTime": null,
+          "deadlineDate": null,
+          "completed": false,
+          "deleted": false,
+          "parentId": null,
+          "position": 0,
+          "link": "https://tasks.google.com/task/gl-1",
+          "updated": "2026-12-06T08:00:00.000Z",
+          "sharedFrom": null
+        },
+        {
+          "id": "gl-2",
+          "title": "Sourdough bread",
+          "notes": "",
+          "listId": "~default",
+          "due": null,
+          "scheduledDate": null,
+          "scheduledTime": null,
+          "deadlineDate": null,
+          "completed": false,
+          "deleted": false,
+          "parentId": null,
+          "position": 1,
+          "link": "https://tasks.google.com/task/gl-2",
+          "updated": "2026-12-06T08:00:00.000Z",
+          "sharedFrom": null
+        },
+        {
+          "id": "gl-3",
+          "title": "Pick up the parcel at the post office",
+          "notes": "",
+          "listId": "~default",
+          "due": "2026-12-06",
+          "scheduledDate": "2026-12-06",
+          "scheduledTime": null,
+          "deadlineDate": null,
+          "completed": false,
+          "deleted": false,
+          "parentId": null,
+          "position": 2,
+          "link": "https://tasks.google.com/task/gl-3",
+          "updated": "2026-12-06T08:00:00.000Z",
+          "sharedFrom": null
+        },
+        {
+          "id": "gl-4",
+          "title": "Order the Christmas tree",
+          "notes": "",
+          "listId": "~default",
+          "due": "2026-12-12",
+          "scheduledDate": "2026-12-12",
+          "scheduledTime": null,
+          "deadlineDate": null,
+          "completed": false,
+          "deleted": false,
+          "parentId": null,
+          "position": 3,
+          "link": "https://tasks.google.com/task/gl-4",
+          "updated": "2026-12-06T08:00:00.000Z",
+          "sharedFrom": null
+        },
+        {
+          "id": "gl-5",
+          "title": "Pay the window cleaner",
+          "notes": "",
+          "listId": "~default",
+          "due": "2026-12-15",
+          "scheduledDate": null,
+          "scheduledTime": null,
+          "deadlineDate": "2026-12-15",
+          "completed": false,
+          "deleted": false,
+          "parentId": null,
+          "position": 4,
+          "link": "https://tasks.google.com/task/gl-5",
+          "updated": "2026-12-06T08:00:00.000Z",
+          "sharedFrom": null
+        },
+        {
+          "id": "gl-6",
+          "title": "Batteries for the smoke alarm",
+          "notes": "",
+          "listId": "~default",
+          "due": null,
+          "scheduledDate": null,
+          "scheduledTime": null,
+          "deadlineDate": null,
+          "completed": false,
+          "deleted": false,
+          "parentId": null,
+          "position": 5,
+          "link": "https://tasks.google.com/task/gl-6",
+          "updated": "2026-12-06T08:00:00.000Z",
+          "sharedFrom": null
+        }
+      ]
+    },
+    "open": {
+      "items": [
+        {
+          "id": "gl-1",
+          "title": "Oat milk",
+          "notes": "",
+          "listId": "~default",
+          "due": null,
+          "scheduledDate": null,
+          "scheduledTime": null,
+          "deadlineDate": null,
+          "completed": false,
+          "deleted": false,
+          "parentId": null,
+          "position": 0,
+          "link": "https://tasks.google.com/task/gl-1",
+          "updated": "2026-12-06T08:00:00.000Z",
+          "sharedFrom": null
+        },
+        {
+          "id": "gl-2",
+          "title": "Sourdough bread",
+          "notes": "",
+          "listId": "~default",
+          "due": null,
+          "scheduledDate": null,
+          "scheduledTime": null,
+          "deadlineDate": null,
+          "completed": false,
+          "deleted": false,
+          "parentId": null,
+          "position": 1,
+          "link": "https://tasks.google.com/task/gl-2",
+          "updated": "2026-12-06T08:00:00.000Z",
+          "sharedFrom": null
+        },
+        {
+          "id": "gl-3",
+          "title": "Pick up the parcel at the post office",
+          "notes": "",
+          "listId": "~default",
+          "due": "2026-12-06",
+          "scheduledDate": "2026-12-06",
+          "scheduledTime": null,
+          "deadlineDate": null,
+          "completed": false,
+          "deleted": false,
+          "parentId": null,
+          "position": 2,
+          "link": "https://tasks.google.com/task/gl-3",
+          "updated": "2026-12-06T08:00:00.000Z",
+          "sharedFrom": null
+        },
+        {
+          "id": "gl-4",
+          "title": "Order the Christmas tree",
+          "notes": "",
+          "listId": "~default",
+          "due": "2026-12-12",
+          "scheduledDate": "2026-12-12",
+          "scheduledTime": null,
+          "deadlineDate": null,
+          "completed": false,
+          "deleted": false,
+          "parentId": null,
+          "position": 3,
+          "link": "https://tasks.google.com/task/gl-4",
+          "updated": "2026-12-06T08:00:00.000Z",
+          "sharedFrom": null
+        },
+        {
+          "id": "gl-5",
+          "title": "Pay the window cleaner",
+          "notes": "",
+          "listId": "~default",
+          "due": "2026-12-15",
+          "scheduledDate": null,
+          "scheduledTime": null,
+          "deadlineDate": "2026-12-15",
+          "completed": false,
+          "deleted": false,
+          "parentId": null,
+          "position": 4,
+          "link": "https://tasks.google.com/task/gl-5",
+          "updated": "2026-12-06T08:00:00.000Z",
+          "sharedFrom": null
+        },
+        {
+          "id": "gl-6",
+          "title": "Batteries for the smoke alarm",
+          "notes": "",
+          "listId": "~default",
+          "due": null,
+          "scheduledDate": null,
+          "scheduledTime": null,
+          "deadlineDate": null,
+          "completed": false,
+          "deleted": false,
+          "parentId": null,
+          "position": 5,
+          "link": "https://tasks.google.com/task/gl-6",
+          "updated": "2026-12-06T08:00:00.000Z",
+          "sharedFrom": null
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Een lijst in Google Tasks",
+      "line": "De open taken op een van je lijsten in Google Tasks, in je eigen volgorde, met hun datum. Vink ze hier af. Elk kwartier.",
+      "taskName": "Lijst in Google Tasks",
+      "settings": {
+        "list": {
+          "label": "Lijst",
+          "options": {
+            "~default": {
+              "label": "Mijn taken",
+              "hint": "Je standaardlijst"
+            }
+          }
+        }
+      },
+      "tile": {
+        "label": "Taken",
+        "texts": {
+          "view.children.0.empty": "Lijst niet gevonden",
+          "view.children.1.more": "nog {n}",
+          "view.children.1.empty": "Niets meer op deze lijst",
+          "detail.view.more": "nog {n}",
+          "detail.view.empty": "Niets meer op deze lijst",
+          "detail.open.view.children.1.children.0.parts.0": "Gepland ",
+          "detail.open.view.children.1.children.1.parts.0": "Deadline ",
+          "detail.open.view.children.3.value": "Openen in Google Tasks"
+        },
+        "aside": "Klaar"
+      },
+      "sample": {
+        "lists": {
+          "items": [
+            {
+              "id": "~default",
+              "title": "Mijn taken",
+              "updated": "2026-12-06T08:00:00.000Z"
+            },
+            {
+              "id": "list-home",
+              "title": "Thuis",
+              "updated": "2026-12-05T08:00:00.000Z"
+            }
+          ]
+        },
+        "list": {
+          "items": [
+            {
+              "id": "~default",
+              "title": "Mijn taken",
+              "updated": "2026-12-06T08:00:00.000Z"
+            }
+          ]
+        },
+        "tasks": {
+          "items": [
+            {
+              "id": "gl-1",
+              "title": "Havermelk",
+              "notes": "",
+              "listId": "~default",
+              "due": null,
+              "scheduledDate": null,
+              "scheduledTime": null,
+              "deadlineDate": null,
+              "completed": false,
+              "deleted": false,
+              "parentId": null,
+              "position": 0,
+              "link": "https://tasks.google.com/task/gl-1",
+              "updated": "2026-12-06T08:00:00.000Z",
+              "sharedFrom": null
+            },
+            {
+              "id": "gl-2",
+              "title": "Zuurdesembrood",
+              "notes": "",
+              "listId": "~default",
+              "due": null,
+              "scheduledDate": null,
+              "scheduledTime": null,
+              "deadlineDate": null,
+              "completed": false,
+              "deleted": false,
+              "parentId": null,
+              "position": 1,
+              "link": "https://tasks.google.com/task/gl-2",
+              "updated": "2026-12-06T08:00:00.000Z",
+              "sharedFrom": null
+            },
+            {
+              "id": "gl-3",
+              "title": "Pakket ophalen bij het postkantoor",
+              "notes": "",
+              "listId": "~default",
+              "due": "2026-12-06",
+              "scheduledDate": "2026-12-06",
+              "scheduledTime": null,
+              "deadlineDate": null,
+              "completed": false,
+              "deleted": false,
+              "parentId": null,
+              "position": 2,
+              "link": "https://tasks.google.com/task/gl-3",
+              "updated": "2026-12-06T08:00:00.000Z",
+              "sharedFrom": null
+            },
+            {
+              "id": "gl-4",
+              "title": "Kerstboom bestellen",
+              "notes": "",
+              "listId": "~default",
+              "due": "2026-12-12",
+              "scheduledDate": "2026-12-12",
+              "scheduledTime": null,
+              "deadlineDate": null,
+              "completed": false,
+              "deleted": false,
+              "parentId": null,
+              "position": 3,
+              "link": "https://tasks.google.com/task/gl-4",
+              "updated": "2026-12-06T08:00:00.000Z",
+              "sharedFrom": null
+            },
+            {
+              "id": "gl-5",
+              "title": "Glazenwasser betalen",
+              "notes": "",
+              "listId": "~default",
+              "due": "2026-12-15",
+              "scheduledDate": null,
+              "scheduledTime": null,
+              "deadlineDate": "2026-12-15",
+              "completed": false,
+              "deleted": false,
+              "parentId": null,
+              "position": 4,
+              "link": "https://tasks.google.com/task/gl-5",
+              "updated": "2026-12-06T08:00:00.000Z",
+              "sharedFrom": null
+            },
+            {
+              "id": "gl-6",
+              "title": "Batterijen voor de rookmelder",
+              "notes": "",
+              "listId": "~default",
+              "due": null,
+              "scheduledDate": null,
+              "scheduledTime": null,
+              "deadlineDate": null,
+              "completed": false,
+              "deleted": false,
+              "parentId": null,
+              "position": 5,
+              "link": "https://tasks.google.com/task/gl-6",
+              "updated": "2026-12-06T08:00:00.000Z",
+              "sharedFrom": null
+            }
+          ]
+        },
+        "open": {
+          "items": [
+            {
+              "id": "gl-1",
+              "title": "Havermelk",
+              "notes": "",
+              "listId": "~default",
+              "due": null,
+              "scheduledDate": null,
+              "scheduledTime": null,
+              "deadlineDate": null,
+              "completed": false,
+              "deleted": false,
+              "parentId": null,
+              "position": 0,
+              "link": "https://tasks.google.com/task/gl-1",
+              "updated": "2026-12-06T08:00:00.000Z",
+              "sharedFrom": null
+            },
+            {
+              "id": "gl-2",
+              "title": "Zuurdesembrood",
+              "notes": "",
+              "listId": "~default",
+              "due": null,
+              "scheduledDate": null,
+              "scheduledTime": null,
+              "deadlineDate": null,
+              "completed": false,
+              "deleted": false,
+              "parentId": null,
+              "position": 1,
+              "link": "https://tasks.google.com/task/gl-2",
+              "updated": "2026-12-06T08:00:00.000Z",
+              "sharedFrom": null
+            },
+            {
+              "id": "gl-3",
+              "title": "Pakket ophalen bij het postkantoor",
+              "notes": "",
+              "listId": "~default",
+              "due": "2026-12-06",
+              "scheduledDate": "2026-12-06",
+              "scheduledTime": null,
+              "deadlineDate": null,
+              "completed": false,
+              "deleted": false,
+              "parentId": null,
+              "position": 2,
+              "link": "https://tasks.google.com/task/gl-3",
+              "updated": "2026-12-06T08:00:00.000Z",
+              "sharedFrom": null
+            },
+            {
+              "id": "gl-4",
+              "title": "Kerstboom bestellen",
+              "notes": "",
+              "listId": "~default",
+              "due": "2026-12-12",
+              "scheduledDate": "2026-12-12",
+              "scheduledTime": null,
+              "deadlineDate": null,
+              "completed": false,
+              "deleted": false,
+              "parentId": null,
+              "position": 3,
+              "link": "https://tasks.google.com/task/gl-4",
+              "updated": "2026-12-06T08:00:00.000Z",
+              "sharedFrom": null
+            },
+            {
+              "id": "gl-5",
+              "title": "Glazenwasser betalen",
+              "notes": "",
+              "listId": "~default",
+              "due": "2026-12-15",
+              "scheduledDate": null,
+              "scheduledTime": null,
+              "deadlineDate": "2026-12-15",
+              "completed": false,
+              "deleted": false,
+              "parentId": null,
+              "position": 4,
+              "link": "https://tasks.google.com/task/gl-5",
+              "updated": "2026-12-06T08:00:00.000Z",
+              "sharedFrom": null
+            },
+            {
+              "id": "gl-6",
+              "title": "Batterijen voor de rookmelder",
+              "notes": "",
+              "listId": "~default",
+              "due": null,
+              "scheduledDate": null,
+              "scheduledTime": null,
+              "deadlineDate": null,
+              "completed": false,
+              "deleted": false,
+              "parentId": null,
+              "position": 5,
+              "link": "https://tasks.google.com/task/gl-6",
+              "updated": "2026-12-06T08:00:00.000Z",
+              "sharedFrom": null
+            }
+          ]
+        }
+      }
+    }
+  }
+}

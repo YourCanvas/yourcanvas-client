@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No authority at all, so every certificate the webview meets reaches DoorPlugin's onReceivedSslError. -->
+<network-security-config>
+  <base-config>
+    <trust-anchors />
+  </base-config>
+</network-security-config>

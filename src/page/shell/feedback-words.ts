@@ -1,0 +1,83 @@
+import type { Lang } from "../intro/language.ts";
+
+export type HomeSays = { runs: string } | "locked" | "away";
+
+const en = {
+  menu: { feedback: "Send feedback", diagnosis: "Export diagnosis" },
+  feedback: {
+    title: "Send feedback",
+    lead: "Tell us what went wrong or what could be better. Say what you did, what you expected and what happened.",
+    label: "Your message",
+    placeholder: "For example, “I refreshed my weather widget, expected today’s forecast, and nothing changed.”",
+    tick: "Add a diagnosis",
+    tickNote: "Recent logs and versions. Passwords and names are taken out.",
+    inspect: "See what’s in it",
+    signedIn: "Sent with your account. We may reply by email.",
+    signedOut: "Sent without a name. Sign in if you want a reply.",
+    cancel: "Cancel",
+    send: "Send",
+    sending: "Sending…",
+    again: "Try again",
+    homeAway: "Can’t reach your home right now. Nothing was sent.",
+    serviceAway: "Can’t reach Your Canvas right now. Nothing was sent.",
+    thanks: "Thanks. We read every message.",
+  },
+  diagnosis: {
+    title: "Export diagnosis",
+    previewTitle: "What’s in the diagnosis",
+    lead: "Recent logs from this app and your home. Save or copy them if you want to share them with us.",
+    previewLead: "This goes along with your feedback if you tick “Add a diagnosis”.",
+    home: (h: HomeSays): string => (h === "locked" ? "Home locked" : h === "away" ? "Home out of reach" : `Home ${h.runs}`),
+    banner: (h: "locked" | "away"): string => (h === "locked" ? "Your home is locked. Only this app’s log is included." : "Your home is out of reach. Only this app’s log is included."),
+    region: "The diagnosis",
+    appHeading: (version: string, phone: boolean) => `Your Canvas ${version} on ${phone ? "this phone" : "this computer"}`,
+    homeHeading: (version: string) => `Your home ${version}`,
+    safe: "Passwords, keys, names and addresses are taken out.",
+    copy: "Copy",
+    copied: "Copied",
+    notSaved: "The file was not saved.",
+    save: "Save",
+    done: "Done",
+  },
+};
+
+const nl: typeof en = {
+  menu: { feedback: "Feedback sturen", diagnosis: "Diagnose exporteren" },
+  feedback: {
+    title: "Feedback sturen",
+    lead: "Vertel wat er misging of wat beter kan. Schrijf erbij wat je deed, wat je verwachtte en wat er gebeurde.",
+    label: "Je bericht",
+    placeholder: "Bijvoorbeeld “Ik ververste mijn weer-widget voor het weer van vandaag, maar er veranderde niets.”",
+    tick: "Diagnose meesturen",
+    tickNote: "Recente logboeken en versies. Wachtwoorden en namen zijn eruit.",
+    inspect: "Bekijk wat erin zit",
+    signedIn: "Je stuurt dit met je account. We kunnen per e-mail antwoorden.",
+    signedOut: "Je stuurt dit zonder naam. Log in als je een antwoord wilt.",
+    cancel: "Annuleren",
+    send: "Versturen",
+    sending: "Versturen…",
+    again: "Opnieuw proberen",
+    homeAway: "Thuis is nu niet bereikbaar. Er is niets verstuurd.",
+    serviceAway: "Your Canvas is nu niet bereikbaar. Er is niets verstuurd.",
+    thanks: "Bedankt. We lezen elk bericht.",
+  },
+  diagnosis: {
+    title: "Diagnose exporteren",
+    previewTitle: "Wat er in de diagnose zit",
+    lead: "Recente logboeken van deze app en van thuis. Bewaar of kopieer ze als je ze met ons wilt delen.",
+    previewLead: "Dit gaat mee met je feedback als je “Diagnose meesturen” aanvinkt.",
+    home: (h) => (h === "locked" ? "Thuis op slot" : h === "away" ? "Thuis niet bereikbaar" : `Thuis ${h.runs}`),
+    banner: (h) => (h === "locked" ? "Thuis is op slot. Alleen het logboek van deze app zit erin." : "Thuis is niet bereikbaar. Alleen het logboek van deze app zit erin."),
+    region: "De diagnose",
+    appHeading: (version, phone) => `Your Canvas ${version} op ${phone ? "deze telefoon" : "deze computer"}`,
+    homeHeading: (version) => `Thuis ${version}`,
+    safe: "Wachtwoorden, sleutels, namen en adressen zijn eruit gehaald.",
+    copy: "Kopiëren",
+    copied: "Gekopieerd",
+    notSaved: "Het bestand is niet bewaard.",
+    save: "Bewaren",
+    done: "Klaar",
+  },
+};
+
+export const FEEDBACK_WORDS: Record<Lang, typeof en> = { en, nl };

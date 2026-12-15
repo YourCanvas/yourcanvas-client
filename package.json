@@ -1,0 +1,46 @@
+{
+  "name": "yourcanvas",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The Your Canvas client: the web UI a person uses, in a browser served by the supervisor or through the client program.",
+  "main": "build/desktop/main.mjs",
+  "homepage": "https://yourcanvas.ai",
+  "license": "AGPL-3.0-or-later",
+  "engines": {
+    "node": ">=26"
+  },
+  "packageManager": "pnpm@12.21.0",
+  "scripts": {
+    "build": "vite build",
+    "demo": "vite build --mode demo && vite preview --mode demo --open /client/demo.html",
+    "typecheck": "tsc --noEmit",
+    "lint": "yourcanvas-comments",
+    "test": "node --import ./test/support/sandbox.ts --test 'test/*.test.ts'",
+    "test:browser": "node test/browser/run.ts dev",
+    "test:browser:visual": "node test/browser/run.ts visual",
+    "test:browser:full": "node test/browser/run.ts full",
+    "test:heavy": "node --test --test-concurrency=1 'test/heavy/*.heavy.ts'",
+    "desktop": "vite build && vite build --config src/desktop/vite.config.ts && electron .",
+    "desktop:pack": "bash tools/pack-desktop.sh"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "ajv": "8.20.0",
+    "electron": "45.4.1",
+    "electron-builder": "26.18.0",
+    "playwright-core": "1.65.0",
+    "typescript": "7.0.2",
+    "vite": "8.3.7"
+  },
+  "dependencies": {
+    "@novnc/novnc": "1.7.0",
+    "@yourcanvas/protocol": "https://github.com/YourCanvas/yourcanvas-protocol/releases/download/v0.1.145/yourcanvas-protocol-0.1.145.tgz",
+    "jsqr": "1.4.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

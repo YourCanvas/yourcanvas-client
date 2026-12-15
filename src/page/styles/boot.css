@@ -1,0 +1,55 @@
+html {
+  background: #2b2631;
+}
+
+body[data-boot],
+body[data-boot] :is(.intro, .yc-shell) {
+  background: none;
+}
+
+#yc-boot {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#yc-boot i {
+  position: absolute;
+  inset: -60px;
+  background: url("../wall/lake-mcdonald.webp") 50% 52% / cover;
+  filter: blur(46px) saturate(1.2);
+  animation: m-fade-in 0.8s ease-out both;
+}
+
+#yc-boot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 20, 30, 0.5);
+}
+
+body[data-boot] .yc-shell:not([data-wall]) > * {
+  opacity: 0;
+}
+
+.boot-late {
+  position: fixed;
+  inset: 50% calc(24px + var(--safe-r)) auto calc(24px + var(--safe-l));
+  z-index: 5;
+  margin: 0;
+  translate: 0 -50%;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.86);
+  font: 500 15px / 1.4 var(--yc-font-body);
+  pointer-events: none;
+  animation: m-fade-in 0.6s ease-out 3s both;
+}
+
+body[data-away] .boot-late { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  #yc-boot i { animation-duration: 0.3s; }
+  .boot-late { animation-duration: 0.3s; }
+}

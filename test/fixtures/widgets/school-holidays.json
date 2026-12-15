@@ -1,0 +1,310 @@
+{
+  "format": 6,
+  "id": "school-holidays",
+  "version": 1,
+  "group": "day",
+  "wall": "valley-cloud",
+  "name": "School holidays",
+  "line": "How long until the next school holiday, and the dates for your region.",
+  "taskName": "School holidays",
+  "when": {
+    "rrule": "FREQ=WEEKLY;BYDAY=MO;BYHOUR=6"
+  },
+  "settings": {
+    "region": {
+      "kind": "choice",
+      "label": "Region",
+      "pick": "Pick your region",
+      "options": [
+        {
+          "value": "noord",
+          "label": "North",
+          "hint": "Groningen, Friesland, Drenthe, Overijssel, Noord-Holland, Flevoland"
+        },
+        {
+          "value": "midden",
+          "label": "Central",
+          "hint": "Utrecht, Zuid-Holland, part of Gelderland"
+        },
+        {
+          "value": "zuid",
+          "label": "South",
+          "hint": "Zeeland, Noord-Brabant, Limburg, part of Gelderland"
+        }
+      ],
+      "sample": "noord"
+    }
+  },
+  "steps": [
+    {
+      "id": "holidays",
+      "source": "school-holidays",
+      "operation": "holidays.list"
+    },
+    {
+      "id": "next",
+      "list": {
+        "from": [
+          {
+            "$from": "holidays",
+            "items": "years.holidays.regions",
+            "carry": [
+              "name"
+            ]
+          }
+        ],
+        "where": [
+          {
+            "field": "region",
+            "in": [
+              {
+                "$setting": "region"
+              },
+              "heel Nederland"
+            ]
+          },
+          {
+            "field": "end",
+            "after": "now"
+          }
+        ],
+        "orderBy": {
+          "field": "start",
+          "dir": "asc"
+        },
+        "limit": 8
+      }
+    }
+  ],
+  "tile": {
+    "label": "School holidays",
+    "sub": "{region.label}",
+    "view": {
+      "type": "timeline",
+      "items": {
+        "$from": "next",
+        "path": "items"
+      },
+      "time": {
+        "$item": "start",
+        "as": "time"
+      },
+      "fill": true,
+      "more": "{n} more",
+      "empty": "No school holidays ahead",
+      "item": {
+        "type": "col",
+        "gap": "none",
+        "children": [
+          {
+            "type": "text",
+            "role": "title",
+            "value": {
+              "$item": "name"
+            },
+            "lines": 2,
+            "key": "text"
+          },
+          {
+            "type": "text",
+            "role": "meta",
+            "parts": [
+              "until ",
+              {
+                "$item": "end",
+                "as": "time"
+              }
+            ],
+            "lines": 1,
+            "priority": "low"
+          }
+        ]
+      }
+    }
+  },
+  "sample": {
+    "holidays": {
+      "years": [
+        {
+          "schoolyear": "2026-2027",
+          "holidays": [
+            {
+              "name": "Christmas holiday",
+              "compulsory": "true",
+              "regions": [
+                {
+                  "region": "heel Nederland",
+                  "start": "2026-12-19T00:00:00+01:00",
+                  "end": "2027-01-03T00:00:00+01:00"
+                }
+              ]
+            },
+            {
+              "name": "Spring holiday",
+              "compulsory": "true",
+              "regions": [
+                {
+                  "region": "noord",
+                  "start": "2027-02-13T00:00:00+01:00",
+                  "end": "2027-02-21T00:00:00+01:00"
+                },
+                {
+                  "region": "midden",
+                  "start": "2027-02-20T00:00:00+01:00",
+                  "end": "2027-02-28T00:00:00+01:00"
+                },
+                {
+                  "region": "zuid",
+                  "start": "2027-02-13T00:00:00+01:00",
+                  "end": "2027-02-21T00:00:00+01:00"
+                }
+              ]
+            },
+            {
+              "name": "May holiday",
+              "compulsory": "true",
+              "regions": [
+                {
+                  "region": "heel Nederland",
+                  "start": "2027-04-24T00:00:00+02:00",
+                  "end": "2027-05-02T00:00:00+02:00"
+                }
+              ]
+            },
+            {
+              "name": "Summer holiday",
+              "compulsory": "true",
+              "regions": [
+                {
+                  "region": "noord",
+                  "start": "2027-07-10T00:00:00+02:00",
+                  "end": "2027-08-22T00:00:00+02:00"
+                },
+                {
+                  "region": "midden",
+                  "start": "2027-07-17T00:00:00+02:00",
+                  "end": "2027-08-29T00:00:00+02:00"
+                },
+                {
+                  "region": "zuid",
+                  "start": "2027-07-24T00:00:00+02:00",
+                  "end": "2027-09-05T00:00:00+02:00"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "nl": {
+      "name": "Schoolvakanties",
+      "line": "Hoe lang het nog duurt tot de volgende schoolvakantie, en de data voor jouw regio.",
+      "taskName": "Schoolvakanties",
+      "settings": {
+        "region": {
+          "label": "Regio",
+          "pick": "Kies je regio",
+          "options": {
+            "noord": {
+              "label": "Noord",
+              "hint": "Groningen, Friesland, Drenthe, Overijssel, Noord-Holland, Flevoland"
+            },
+            "midden": {
+              "label": "Midden",
+              "hint": "Utrecht, Zuid-Holland, deel van Gelderland"
+            },
+            "zuid": {
+              "label": "Zuid",
+              "hint": "Zeeland, Noord-Brabant, Limburg, deel van Gelderland"
+            }
+          }
+        }
+      },
+      "tile": {
+        "label": "Schoolvakanties",
+        "texts": {
+          "view.more": "nog {n}",
+          "view.empty": "Geen schoolvakanties in zicht",
+          "view.item.children.1.parts.0": "tot "
+        }
+      },
+      "sample": {
+        "holidays": {
+          "years": [
+            {
+              "schoolyear": "2026-2027",
+              "holidays": [
+                {
+                  "name": "Kerstvakantie",
+                  "compulsory": "true",
+                  "regions": [
+                    {
+                      "region": "heel Nederland",
+                      "start": "2026-12-19T00:00:00+01:00",
+                      "end": "2027-01-03T00:00:00+01:00"
+                    }
+                  ]
+                },
+                {
+                  "name": "Voorjaarsvakantie",
+                  "compulsory": "true",
+                  "regions": [
+                    {
+                      "region": "noord",
+                      "start": "2027-02-13T00:00:00+01:00",
+                      "end": "2027-02-21T00:00:00+01:00"
+                    },
+                    {
+                      "region": "midden",
+                      "start": "2027-02-20T00:00:00+01:00",
+                      "end": "2027-02-28T00:00:00+01:00"
+                    },
+                    {
+                      "region": "zuid",
+                      "start": "2027-02-13T00:00:00+01:00",
+                      "end": "2027-02-21T00:00:00+01:00"
+                    }
+                  ]
+                },
+                {
+                  "name": "Meivakantie",
+                  "compulsory": "true",
+                  "regions": [
+                    {
+                      "region": "heel Nederland",
+                      "start": "2027-04-24T00:00:00+02:00",
+                      "end": "2027-05-02T00:00:00+02:00"
+                    }
+                  ]
+                },
+                {
+                  "name": "Zomervakantie",
+                  "compulsory": "true",
+                  "regions": [
+                    {
+                      "region": "noord",
+                      "start": "2027-07-10T00:00:00+02:00",
+                      "end": "2027-08-22T00:00:00+02:00"
+                    },
+                    {
+                      "region": "midden",
+                      "start": "2027-07-17T00:00:00+02:00",
+                      "end": "2027-08-29T00:00:00+02:00"
+                    },
+                    {
+                      "region": "zuid",
+                      "start": "2027-07-24T00:00:00+02:00",
+                      "end": "2027-09-05T00:00:00+02:00"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}
