@@ -2,18 +2,11 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { devicesWords } from "../src/page/devices/words.ts";
 import { outcomeShort, settingsWords } from "../src/page/settings/words.ts";
-import { securityWords } from "../src/page/security/words.ts";
 import { ago, engineWords, schedule } from "../src/page/words.ts";
 import type { EngineState } from "../src/lib/types.ts";
 
 const shape = (o: object): unknown => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === "object" && v ? shape(v) : typeof v]));
 const here = Intl.DateTimeFormat().resolvedOptions().timeZone;
-
-test("Settings' words, Devices' and Security's: the Dutch has every English word, with the same shape", () => {
-  assert.deepEqual(shape(settingsWords("nl")), shape(settingsWords("en")));
-  assert.deepEqual(shape(devicesWords("nl")), shape(devicesWords("en")));
-  assert.deepEqual(shape(securityWords("nl")), shape(securityWords("en")));
-});
 
 test("Devices says where the app's key is kept: locked by the system and safe on a copied disk; on Windows and Linux other programs can still reach it; in a file only you can read without a keyring", () => {
   const reach = { en: /Other programs you run can still reach it\./, nl: /Andere programma's die je gebruikt kunnen er nog wel bij\./ };

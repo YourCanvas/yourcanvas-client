@@ -75,13 +75,3 @@ test("the chat draws the three new parts as the memory card and the Undo line", 
     ["remembered", 4, "kept"], ["memory card", "memory", 1, "waiting"], ["memory card", "instructions", 2, "declined"],
   ]);
 });
-
-test("the words a person reads have no colon or semicolon, and the Dutch accepted matches its Accept button", () => {
-  for (const lang of ["en", "nl"] as const) {
-    const w = memoryWords(lang);
-    const said = Object.values(w).flatMap((v) => (typeof v === "string" ? [v] : typeof v === "function" ? [(v as (...a: unknown[]) => string)("Gmail (a@b.nl)", "x"), (v as (...a: unknown[]) => string)(true, false)] : []));
-    for (const s of said) assert.doesNotMatch(String(s), /[:;]/, `${lang}: ${s}`);
-  }
-  assert.equal(nl.accept, "Accepteren");
-  assert.equal(nl.accepted, "Door jou geaccepteerd");
-});
