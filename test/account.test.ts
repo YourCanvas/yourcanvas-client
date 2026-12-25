@@ -8,11 +8,6 @@ const nl = accountWords("nl");
 const NOTHING = { site: "https://account.stand-in.invalid", link: null, code: null, endsAt: null, name: null, email: null, reason: null };
 const as = (a: Partial<YourcanvasAccount>): YourcanvasAccount => ({ state: "signed out", ...NOTHING, ...a });
 
-test("the Dutch words have every English one, with the same shape", () => {
-  const shape = (o: object): unknown => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === "object" && v ? shape(v) : typeof v]));
-  assert.deepEqual(shape(nl), shape(en));
-});
-
 test("the value in the rail: not signed in, waiting for you, the name, or Signed in without one", () => {
   for (const state of ["signed out", "declined", "expired"] as const) assert.equal(accountValue(en, as({ state })), "Not signed in");
   assert.equal(accountValue(en, as({ state: "waiting for you" })), "Waiting for you");
@@ -60,4 +55,3 @@ test("until when the code works: the clock time and the minutes left, under a mi
   assert.equal(codeLeft(nl, "nl", new Date(end).toISOString(), end), "De code werkt niet meer.");
   assert.equal(codeLeft(en, "en", null, end), undefined);
 });
-

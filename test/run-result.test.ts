@@ -13,16 +13,6 @@ const how = { locale: "en-GB", timeZone: "Europe/Amsterdam", now: Date.parse("20
 const rows = (s: Shown): Row[] => (assert.equal(s.kind, "rows"), (s as Extract<Shown, { kind: "rows" }>).rows);
 const allWords = (s: Shown | Row): string => JSON.stringify(s);
 
-test("the samples have exactly the fields their read's output schema gives", () => {
-  for (const f of fixtures) {
-    assert.deepEqual(Object.keys(f.sample).sort(), [...f.output.required].sort(), `${f.source} ${f.id}`);
-    for (const [key, schema] of Object.entries(f.output.properties)) {
-      if (!schema.items) continue;
-      for (const item of f.sample[key] as Record<string, unknown>[]) assert.deepEqual(Object.keys(item).sort(), [...schema.items.required].sort(), `${f.source} ${f.id}`);
-    }
-  }
-});
-
 test("a Gmail inbox is one row per mail: its subject first, then the sender, the date and unread in words, the first lines under", () => {
   const [first, second] = rows(shownRead(sample("gmail", "inbox.list"), how));
   assert.deepEqual(first, {

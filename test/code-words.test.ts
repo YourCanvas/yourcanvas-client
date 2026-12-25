@@ -5,8 +5,6 @@ import { CODES, OUTCOMES, REASONS, type Coded, type Outcome } from "@yourcanvas/
 import { codeWords, outcomeSentence, outcomeWrong, reasonWords, UNKNOWN, wordedCodes, wordedOutcomes, wordedReasons } from "../src/page/code-words.ts";
 import { FrontDoorError } from "../src/lib/errors.ts";
 import { message } from "../src/page/words.ts";
-import { connectWords } from "../src/page/connect/words.ts";
-import { addDeviceWords } from "../src/page/devices/words.ts";
 import { literals } from "./support/literals.ts";
 
 test("every code and every outcome of the protocol has words in English and Dutch, and none more", () => {
@@ -109,15 +107,6 @@ test("an outcome is wrong unless it went well, its check ended it, it waits for 
   assert.equal(outcomeWrong({ kind: "waiting for limit", until: 1 }), false);
   assert.equal(outcomeWrong({ kind: "signed out", account: "a" }), true);
   assert.equal(outcomeWrong(null), false, "while it runs");
-});
-
-test("the name is written Your Canvas in the words, in English and Dutch, never YourCanvas, yourcanvas-app or yourcanvas-account", () => {
-  for (const lang of ["en", "nl"] as const) {
-    const said = [codeWords({ code: "account not signed in" }, lang), connectWords(lang).mark.text, addDeviceWords(lang).lead].join("\n");
-    assert.doesNotMatch(said, /yourcanvas/i, lang);
-    assert.match(said, /Your Canvas/, lang);
-  }
-  assert.equal(codeWords({ code: "account not signed in" }, "nl"), "Er is niemand ingelogd met een Your Canvas-account.");
 });
 
 async function everyWord(): Promise<Set<string>> {

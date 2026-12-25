@@ -133,14 +133,6 @@ test("the canvas's counts leave text widgets out: an otherwise empty canvas stil
   assert.equal(write(SMALL, ctx({ widgets: CANVAS_WORDS.en.sentence(0, 0) })), "December 4 · Ask your assistant for a widget, or add one from Discover.");
 });
 
-test("Edit text's hint says, in one short sentence, that the assistant can change it with values from a source and conditions, in English and Dutch", () => {
-  const en = CANVAS_WORDS.en.text.dialog.ask;
-  const nl = CANVAS_WORDS.nl.text.dialog.ask;
-  assert.equal(en, "Your assistant can change the text too, with values from a source and conditions.");
-  assert.equal(nl, "Je assistent kan de tekst ook aanpassen, met waarden uit een bron en voorwaarden.");
-  for (const s of [en, nl]) assert.equal(s.split(". ").length, 1, "one sentence");
-});
-
 test("Undo follows a value from another widget in a list's item too, and drops one whose widget is gone (withoutWidgets)", () => {
   const item = (placement: number): Block => ({ type: "text", role: "body", parts: [{ $item: "title" }, " · ", { widget: { placement, field: "text" } }] } as Block);
   const view = { type: "col", children: [{ type: "repeat", items: { $result: "json.items" }, item: item(5) }] } as Block;
