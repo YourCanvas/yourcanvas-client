@@ -11,10 +11,10 @@ test("a stream paused after errors opens again at once when woken, and a stream 
     asked.push(after);
     if (down) throw new Error("no answer");
     return new Response(new ReadableStream({ start: (c) => (c.enqueue(new TextEncoder().encode(event(5_000))), undefined) }), { headers: { "content-type": "text/event-stream" } });
-  }, { onEvent: () => {}, onOpen: () => void opened.push(Date.now()), onDown: () => {} }, { replays: true, pauseMs: [10_000, 30_000] });
+  }, { onEvent: () => {}, onOpen: () => void opened.push(Date.now()), onDown: () => {} }, { replays: true, pauseMs: [2_000, 2_000] });
   try {
     await new Promise((r) => setTimeout(r, 50));
-    assert.equal(asked.length, 1, "the first try failed; now it pauses ten seconds");
+    assert.equal(asked.length, 1, "the first try failed; now it pauses two seconds");
     down = false;
     const began = Date.now();
     s.wake();
@@ -70,7 +70,7 @@ test("after the device slept, a stream paused after errors opens again at once, 
   const s = follow(async () => {
     if (down) throw new Error("no answer");
     return new Response(new ReadableStream({ start: () => undefined }), { headers: { "content-type": "text/event-stream" } });
-  }, { onEvent: () => {}, onOpen: () => void opened++ }, { now: () => clock, tickMs: 10, wakeMs: 1_000, pauseMs: [30_000, 30_000] });
+  }, { onEvent: () => {}, onOpen: () => void opened++ }, { now: () => clock, tickMs: 10, wakeMs: 1_000, pauseMs: [2_000, 2_000] });
   try {
     await new Promise((r) => setTimeout(r, 50));
     down = false;
@@ -90,7 +90,7 @@ test("a stream paused after errors opens again at once when the page comes back 
   const s = follow(async () => {
     if (down) throw new Error("no answer");
     return new Response(new ReadableStream({ start: () => undefined }), { headers: { "content-type": "text/event-stream" } });
-  }, { onEvent: () => {}, onOpen: () => void opened++ }, { pauseMs: [30_000, 30_000] });
+  }, { onEvent: () => {}, onOpen: () => void opened++ }, { pauseMs: [2_000, 2_000] });
   try {
     await new Promise((r) => setTimeout(r, 50));
     down = false;
@@ -112,7 +112,7 @@ test("a stream still waiting for its home's answer when the page comes back in f
   const s = follow(async (_after, signal) => {
     if (++asked === 1) return new Promise<Response>((_, reject) => signal.addEventListener("abort", () => reject(new Error("aborted")), { once: true }));
     return new Response(new ReadableStream({ start: () => undefined }), { headers: { "content-type": "text/event-stream" } });
-  }, { onEvent: () => {}, onOpen: () => void opened++ }, { pauseMs: [30_000, 30_000] });
+  }, { onEvent: () => {}, onOpen: () => void opened++ }, { pauseMs: [2_000, 2_000] });
   try {
     await new Promise((r) => setTimeout(r, 50));
     page.visibilityState = "visible";
