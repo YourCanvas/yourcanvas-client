@@ -45,6 +45,7 @@ if (!process.env.YC_TEST_SANDBOX) {
     APPDATA: path.join(home, "AppData", "Roaming"),
     LOCALAPPDATA: path.join(home, "AppData", "Local"),
     PATH: `${bin}${path.delimiter}${process.env.PATH ?? ""}`,
+    NODE_COMPILE_CACHE: path.join(root, "compile-cache"),
   });
   process.on("exit", () => rmSync(root, { recursive: true, force: true }));
 }

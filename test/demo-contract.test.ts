@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import type { Sender } from "../src/lib/sender.ts";
 import { readEvents } from "../src/lib/streams.ts";
-import { commandAnswerDrift, commandEventDrift, commandRefusal, DEVICE_COMMANDS, engineAnswerDrift, engineEventDrift } from "./stand-ins/contract.ts";
+import { commandAnswerDrift, commandEventDrift, commandRefusal, compileEvery, DEVICE_COMMANDS, engineAnswerDrift, engineEventDrift } from "./stand-ins/contract.ts";
 import inbox from "./fixtures/widgets/inbox.json" with { type: "json" };
 
 const DEMO = new URL("../src/page/demo/", import.meta.url);
@@ -14,6 +14,10 @@ for (const file of readdirSync(DEMO).filter((f) => f.endsWith(".ts"))) {
   for (const [name, family] of text.matchAll(/(?<="|')([a-z-]+)\.[a-z-]+(?="|')/g)) if (FAMILIES.has(family!)) handled.add(name);
   for (const [, name] of text.matchAll(/(?:case|(?:name|command) ===) "([a-z-]+\.[a-z-]+|health|queue)"/g)) handled.add(name!);
 }
+
+test("every schema of the engines' contracts compiles", () => {
+  assert.ok(compileEvery() > 100);
+});
 
 test("every command the sample data handles is one of the assistant engine's contract", () => {
   assert.ok(handled.size > 40, "the handlers are found");

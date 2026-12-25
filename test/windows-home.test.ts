@@ -223,11 +223,15 @@ test("the Windows setup scripts parse and only the old home task is upgraded, wh
   });
   if (!shell) return t.skip("no PowerShell here");
   const dir = testDir(t);
-  for (const script of [adminScript({ port: 7443, user: "PC\\anna", wsl: "install" }), CHECK_TASK, REPORT_ADDRESSES, REMOVE_SCRIPT, TAKE_BACK_SCRIPT]) {
-    writeFileSync(path.join(dir, "script.ps1"), script);
-    const parsed: string = execFileSync(shell, ["-NoProfile", "-Command", `$e = $null; [void][System.Management.Automation.Language.Parser]::ParseFile('${path.join(dir, "script.ps1")}', [ref]$null, [ref]$e); $e.Count`], { encoding: "utf8" });
-    assert.equal(parsed.trim(), "0", script);
-  }
+  const scripts = [adminScript({ port: 7443, user: "PC\\anna", wsl: "install" }), CHECK_TASK, REPORT_ADDRESSES, REMOVE_SCRIPT, TAKE_BACK_SCRIPT];
+  const parse = scripts.map((script, i) => {
+    const file = path.join(dir, `script-${i}.ps1`);
+    writeFileSync(file, script);
+    return `$e = $null; [void][System.Management.Automation.Language.Parser]::ParseFile('${file}', [ref]$null, [ref]$e); $e.Count`;
+  });
+  const parsed = execFileSync(shell, ["-NoProfile", "-Command", parse.join("; ")], { encoding: "utf8" }).trim().split(/\r?\n/);
+  assert.equal(parsed.length, scripts.length);
+  for (const [i, script] of scripts.entries()) assert.equal(parsed[i], "0", script);
   const upgrade = CHECK_TASK.replace("[Security.Principal.WindowsIdentity]::GetCurrent()", "[pscustomobject]@{Name='PC\\anna';User=@{Value='own-id'}}")
     .replace("Get-ScheduledTask ", "Read-TestTask ").replaceAll("New-ScheduledTaskAction ", "New-TestAction ")
     .replace("Set-ScheduledTask ", "Set-TestTask ");

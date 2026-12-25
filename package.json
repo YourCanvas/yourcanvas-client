@@ -16,7 +16,7 @@
     "demo": "vite build --mode demo && vite preview --mode demo --open /client/demo.html",
     "typecheck": "tsc --noEmit",
     "lint": "yourcanvas-comments",
-    "test": "node --import ./test/support/sandbox.ts --test 'test/*.test.ts'",
+    "test": "node --import ./test/support/sandbox.ts --test --test-concurrency=6 'test/*.test.ts'",
     "test:browser": "node test/browser/run.ts dev",
     "test:browser:visual": "node test/browser/run.ts visual",
     "test:browser:full": "node test/browser/run.ts full",
